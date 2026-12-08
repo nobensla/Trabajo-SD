@@ -1,5 +1,8 @@
 package TresEnRaya;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Tablero {
 
 	private char[][] tablero;
@@ -48,6 +51,19 @@ public class Tablero {
 			}
 		}
 		return true;
+	}
+	
+	public List<int[]> casillasVacias(){
+		List<int[]> vacias = new ArrayList<>();
+		
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				if (this.tablero[i][j] == ' ') {
+					vacias.add(new int[]{i, j});
+				}
+			}
+		}
+		return vacias;
 	}
 	@Override
 	public String toString() {

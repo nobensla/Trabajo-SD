@@ -60,13 +60,13 @@ public class Partida implements Runnable{
 					
 					// Leer fila y columna
 					out.println("Fila: ");
-					entrada = leer(in, rival);
+					entrada = Lectura.leer(in, rival);
 					if(entrada == null) return;
-					fila = leerNumero(entrada);
+					fila = Lectura.leerNumero(entrada);
 					out.println("Columna: ");
-					entrada = leer(in, rival);
+					entrada = Lectura.leer(in, rival);
 					if(entrada == null) return;
-					columna = leerNumero(entrada);
+					columna = Lectura.leerNumero(entrada);
 					
 					// Comprobar que jugada es correcta
 					boolean anyadido = t.ponerMarca(fila, columna, marca);
@@ -75,13 +75,13 @@ public class Partida implements Runnable{
 						out.println("Jugada incorrecta");
 						
 						out.println("Fila: ");
-						entrada = leer(in, rival);
+						entrada = Lectura.leer(in, rival);
 						if(entrada == null) return;
-						fila = leerNumero(entrada);
+						fila = Lectura.leerNumero(entrada);
 						out.println("Columna: ");
-						entrada = leer(in, rival);
+						entrada = Lectura.leer(in, rival);
 						if(entrada == null) return;
-						columna = leerNumero(entrada);
+						columna = Lectura.leerNumero(entrada);
 						
 						anyadido = t.ponerMarca(fila, columna, marca);
 					}
@@ -195,27 +195,4 @@ public class Partida implements Runnable{
 		
 	}
 	
-	private static int leerNumero(String n) {
-		try {
-			return Integer.parseInt(n);
-		} catch (NumberFormatException e) {
-			return -1;
-		}
-	}
-	
-	private static String leer(BufferedReader in, PrintWriter rival) {
-		try{
-			String linea = in.readLine();
-			if (linea == null) {
-				rival.println("Tu rival ha abandonado la partida");
-				return null;
-			}
-			return linea;
-		} catch (IOException e) {
-			rival.println("Tu rival ha abandonado la partida");
-			return null;
-		}
-		
-		
-	}
 }
